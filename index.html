@@ -4,252 +4,246 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agnes AI · Image Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;510;590;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 :root{
-  --bg:#010102;
-  --surface:#0f1011;
-  --surface2:#191a1b;
-  --surface3:#28282c;
-  --border:rgba(255,255,255,0.08);
-  --border-subtle:rgba(255,255,255,0.05);
-  --text-primary:#f7f8f8;
-  --text-secondary:#d0d6e0;
-  --text-tertiary:#8a8f98;
-  --text-quaternary:#62666d;
-  --accent:#5e6ad2;
-  --accent-hover:#828fff;
-  --accent-soft:rgba(94,106,210,0.15);
-  --green:#27a644;
+  --bg:#ffffff;
+  --surface:#fafafa;
+  --surface2:#f5f5f5;
+  --text-primary:#171717;
+  --text-secondary:#4d4d4d;
+  --text-tertiary:#808080;
+  --text-quaternary:#a3a3a3;
+  --border:rgba(0,0,0,0.08);
+  --border-solid:#ebebeb;
+  --accent:#171717;
+  --accent-hover:#000000;
+  --focus:hsla(212,100%,48%,1);
+  --green:#10b981;
   --radius:6px;
-  --font-features:"cv01","ss03";
-  --ease-out:cubic-bezier(0.215,0.61,0.355,1);
+  --font-features:"liga";
+  --shadow-border:0px 0px 0px 1px rgba(0,0,0,0.08);
+  --shadow-card:0px 0px 0px 1px rgba(0,0,0,0.08), 0px 2px 2px rgba(0,0,0,0.04), 0px 8px 8px -8px rgba(0,0,0,0.04), 0px 0px 0px 1px #fafafa;
+  --ease:cubic-bezier(0.215,0.61,0.355,1);
 }
 body{
-  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font-family:'Geist',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   font-feature-settings:var(--font-features);
   background:var(--bg);color:var(--text-primary);
   min-height:100vh;display:flex;flex-direction:column;
   font-weight:400;font-size:15px;line-height:1.6;
-  letter-spacing:-.01em;
 }
-::selection{background:var(--accent-soft);color:var(--text-primary)}
+::selection{background:var(--focus);color:#fff}
 
 /* Header */
 .header{
   position:sticky;top:0;z-index:100;
-  background:rgba(1,1,2,.85);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border-subtle);
+  background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  box-shadow:var(--shadow-border);
 }
 .header-inner{
   max-width:1100px;margin:0 auto;
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px;height:56px;
+  padding:0 24px;height:52px;
 }
 .header-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-primary)}
 .header-logo{
-  width:28px;height:28px;border-radius:5px;
-  background:linear-gradient(135deg,var(--accent),#4a56c0);
-  display:flex;align-items:center;justify-content:center;
-  font-size:14px;font-weight:600;color:#fff;letter-spacing:-.02em;
+  width:26px;height:26px;border-radius:5px;
+  background:#171717;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;color:#fff;letter-spacing:-.03em;
 }
-.header-title{font-size:15px;font-weight:590;letter-spacing:-.02em}
+.header-title{font-size:14px;font-weight:500;letter-spacing:-.02em}
 .header-badge{
-  font-size:11px;font-weight:510;padding:2px 8px;border-radius:999px;
-  background:rgba(255,255,255,.04);border:1px solid var(--border);
-  color:var(--text-tertiary);
+  font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;
+  background:var(--surface2);color:var(--text-tertiary);
+  letter-spacing:-.01em;
 }
 .header-actions{display:flex;align-items:center;gap:8px}
 .btn-ghost{
-  padding:6px 12px;border-radius:var(--radius);border:1px solid var(--border);
-  background:rgba(255,255,255,.02);color:var(--text-secondary);
-  font-size:13px;font-weight:510;font-family:inherit;
+  padding:6px 12px;border-radius:var(--radius);
+  box-shadow:var(--shadow-border);
+  background:var(--bg);color:var(--text-secondary);
+  font-size:12px;font-weight:500;font-family:inherit;
   font-feature-settings:var(--font-features);
-  cursor:pointer;transition:all .2s var(--ease-out);
+  cursor:pointer;transition:all .15s var(--ease);border:none;
 }
-.btn-ghost:hover{background:rgba(255,255,255,.05);color:var(--text-primary)}
+.btn-ghost:hover{box-shadow:0px 0px 0px 1px rgba(0,0,0,0.12), 0px 2px 4px rgba(0,0,0,0.04);color:var(--text-primary)}
 
 /* Main */
 .main{flex:1;max-width:1100px;margin:0 auto;padding:32px 24px 64px;width:100%}
 
-/* Config dropdown */
-.config-section{margin-bottom:24px}
+/* Config */
+.config-section{margin-bottom:20px}
 .config-trigger{
-  display:flex;align-items:center;gap:8px;
+  display:flex;align-items:center;gap:6px;
   padding:8px 14px;border-radius:var(--radius);
-  border:1px solid var(--border-subtle);background:rgba(255,255,255,.02);
-  cursor:pointer;user-select:none;transition:all .2s var(--ease-out);
-  font-size:13px;font-weight:510;color:var(--text-tertiary);font-family:inherit;
-  font-feature-settings:var(--font-features);
+  box-shadow:var(--shadow-border);background:var(--bg);
+  cursor:pointer;user-select:none;transition:box-shadow .15s var(--ease);
+  font-size:12px;font-weight:500;color:var(--text-tertiary);font-family:inherit;
+  font-feature-settings:var(--font-features);border:none;
 }
-.config-trigger:hover{background:rgba(255,255,255,.05);color:var(--text-secondary)}
-.config-trigger .caret{transition:transform .25s var(--ease-out);font-size:12px}
-.config-section[open] .caret{transform:rotate(90deg)}
+.config-trigger:hover{box-shadow:0px 0px 0px 1px rgba(0,0,0,0.12)}
+.config-trigger svg{width:12px;height:12px;transition:transform .2s var(--ease);stroke:var(--text-quaternary);fill:none;stroke-width:2;stroke-linecap:round}
+.config-section[open] .config-trigger svg{transform:rotate(90deg)}
 .config-body{
   margin-top:12px;padding:20px;border-radius:8px;
-  border:1px solid var(--border);background:var(--surface);
-  display:flex;flex-direction:column;gap:14px;animation:fadeIn .2s var(--ease-out);
+  box-shadow:var(--shadow-card);background:var(--bg);
+  display:flex;flex-direction:column;gap:14px;animation:fadeIn .2s var(--ease);
 }
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 .config-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.config-row{grid-template-columns:1fr}}
-.config-field{}
 .config-field label{
-  display:block;font-size:12px;font-weight:510;color:var(--text-quaternary);
-  margin-bottom:5px;letter-spacing:-.01em;
+  display:block;font-size:11px;font-weight:500;color:var(--text-tertiary);
+  margin-bottom:4px;letter-spacing:-.01em;text-transform:uppercase;
 }
 .config-field input{
-  width:100%;padding:9px 12px;border-radius:var(--radius);
-  border:1px solid var(--border);background:rgba(255,255,255,.02);
+  width:100%;padding:9px 12px;border-radius:5px;
+  box-shadow:var(--shadow-border);background:var(--bg);
   color:var(--text-primary);font-size:13px;font-family:inherit;
   font-feature-settings:var(--font-features);
-  transition:border .2s var(--ease-out);outline:none;
+  transition:box-shadow .15s var(--ease);outline:none;border:none;
 }
-.config-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.config-field input:focus{box-shadow:0px 0px 0px 2px var(--focus);}
 .config-field input::placeholder{color:var(--text-quaternary)}
-.config-status{margin-top:2px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-quaternary)}
+.config-status{margin-top:2px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-quaternary);font-weight:500}
 .config-status .dot{width:6px;height:6px;border-radius:50%;background:var(--text-quaternary)}
-.config-status .dot.ok{background:var(--green);box-shadow:0 0 6px rgba(39,166,68,.4)}
+.config-status .dot.ok{background:var(--green)}
 
-/* Prompt card */
+/* Prompt Card */
 .prompt-card{
-  border:1px solid var(--border);border-radius:8px;
-  background:var(--surface);overflow:hidden;
+  border-radius:8px;box-shadow:var(--shadow-card);background:var(--bg);overflow:hidden;
 }
 .prompt-card-header{
-  display:flex;align-items:center;gap:8px;
-  padding:14px 16px 0;font-size:13px;font-weight:510;color:var(--text-secondary);
+  display:flex;align-items:center;gap:6px;
+  padding:14px 16px 0;font-size:12px;font-weight:500;color:var(--text-secondary);
+  text-transform:uppercase;letter-spacing:.03em;
 }
-.prompt-card-header svg{width:16px;height:16px;stroke:var(--text-tertiary);fill:none;stroke-width:1.5}
+.prompt-card-header svg{width:14px;height:14px;stroke:var(--text-quaternary);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .prompt-card textarea{
-  width:100%;min-height:110px;resize:vertical;padding:12px 16px 16px;
+  width:100%;min-height:110px;resize:vertical;padding:10px 16px 16px;
   border:none;background:transparent;
   color:var(--text-primary);font-size:15px;line-height:1.65;font-family:inherit;
-  font-feature-settings:var(--font-features);
-  outline:none;
+  font-feature-settings:var(--font-features);outline:none;
 }
 .prompt-card textarea::placeholder{color:var(--text-quaternary)}
 .prompt-card-footer{
   display:flex;align-items:center;justify-content:space-between;
-  padding:12px 16px;border-top:1px solid var(--border-subtle);
+  padding:10px 16px;border-top:1px solid var(--border-solid);
   flex-wrap:wrap;gap:10px;
 }
-.option-group{
-  display:flex;align-items:center;gap:8px;
-}
+.option-group{display:flex;align-items:center;gap:8px}
 .option-group label{
-  font-size:12px;font-weight:510;color:var(--text-quaternary);
-  white-space:nowrap;
+  font-size:11px;font-weight:500;color:var(--text-tertiary);
+  text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;
 }
 .option-group select{
-  padding:5px 10px;border-radius:5px;
-  border:1px solid var(--border);background:rgba(255,255,255,.04);
-  color:var(--text-secondary);font-size:12px;font-weight:510;font-family:inherit;
+  padding:4px 24px 4px 8px;border-radius:5px;border:1px solid var(--border-solid);
+  background:var(--bg);color:var(--text-secondary);font-size:12px;font-weight:500;font-family:inherit;
   font-feature-settings:var(--font-features);
   outline:none;cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238a8f98' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 8px center;padding-right:24px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23808080' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center;
 }
-.option-group select:focus{border-color:var(--accent)}
+.option-group select:focus{box-shadow:0px 0px 0px 2px var(--focus);border-color:transparent}
 
-/* Button */
+/* Generate Button */
 .btn-generate{
   margin-top:12px;width:100%;padding:10px 20px;border-radius:var(--radius);
   border:none;cursor:pointer;
-  font-size:14px;font-weight:590;font-family:inherit;
+  font-size:13px;font-weight:500;font-family:inherit;
   font-feature-settings:var(--font-features);
-  background:var(--accent);color:#fff;
-  transition:background .2s var(--ease-out),transform .15s var(--ease-out);
-  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#171717;color:#fff;
+  transition:background .15s var(--ease),transform .1s var(--ease);
+  display:flex;align-items:center;justify-content:center;gap:6px;
 }
-.btn-generate:hover{background:var(--accent-hover)}
+.btn-generate:hover{background:#000}
 .btn-generate:active{transform:scale(.98)}
-.btn-generate:disabled{opacity:.5;cursor:not-allowed;background:var(--accent)}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed;background:#171717}
 .spinner{
-  width:16px;height:16px;border:2px solid rgba(255,255,255,.25);
+  width:14px;height:14px;border:2px solid rgba(255,255,255,.25);
   border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* History */
-.history-section{margin-top:32px}
+.history-section{margin-top:36px}
 .history-header{
   display:flex;align-items:center;gap:8px;
-  font-size:13px;font-weight:510;color:var(--text-tertiary);margin-bottom:14px;
+  font-size:12px;font-weight:500;color:var(--text-tertiary);margin-bottom:14px;
+  text-transform:uppercase;letter-spacing:.03em;
 }
 .history-header .count{
-  font-size:11px;padding:1px 7px;border-radius:999px;
-  background:rgba(255,255,255,.04);border:1px solid var(--border-subtle);
-  color:var(--text-quaternary);font-weight:510;
+  font-size:10px;padding:1px 7px;border-radius:999px;
+  background:var(--surface2);color:var(--text-quaternary);font-weight:500;
 }
 .history-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;
 }
 .history-card{
-  border:1px solid var(--border);border-radius:8px;
-  background:var(--surface);overflow:hidden;
-  transition:border .2s var(--ease-out);
-  animation:cardIn .35s var(--ease-out) both;
+  background:var(--bg);border-radius:8px;overflow:hidden;
+  box-shadow:var(--shadow-card);
+  transition:box-shadow .2s var(--ease);
+  animation:cardIn .35s var(--ease) both;
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.history-card:hover{border-color:rgba(255,255,255,.15);background:var(--surface2)}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.history-card:hover{box-shadow:0px 0px 0px 1px rgba(0,0,0,0.12), 0px 4px 6px rgba(0,0,0,0.06), 0px 12px 12px -8px rgba(0,0,0,0.04)}
 .history-card img{
   width:100%;aspect-ratio:1/1;object-fit:cover;display:block;
-  border-bottom:1px solid var(--border-subtle);
-  background:var(--surface2);
+  border-bottom:1px solid var(--border-solid);
+  background:var(--surface);
 }
-.history-card .card-info{padding:10px 12px 12px}
-.history-card .card-prompt{
+.card-info{padding:10px 12px 12px}
+.card-prompt{
   font-size:12px;color:var(--text-tertiary);line-height:1.5;font-weight:400;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.history-card .card-actions{display:flex;gap:6px;margin-top:9px}
+.card-actions{display:flex;gap:6px;margin-top:9px}
 .card-btn{
-  flex:1;padding:5px 0;border-radius:4px;
-  border:1px solid var(--border);background:rgba(255,255,255,.02);
-  color:var(--text-quaternary);font-size:11px;font-weight:510;
-  cursor:pointer;text-align:center;transition:all .2s var(--ease-out);
+  flex:1;padding:5px 0;border-radius:4px;border:1px solid var(--border-solid);
+  background:var(--bg);color:var(--text-quaternary);font-size:11px;font-weight:500;
+  cursor:pointer;text-align:center;transition:all .15s var(--ease);
   font-family:inherit;font-feature-settings:var(--font-features);
 }
-.card-btn:hover{border-color:rgba(255,255,255,.15);color:var(--text-secondary);background:rgba(255,255,255,.04)}
+.card-btn:hover{border-color:rgba(0,0,0,0.15);color:var(--text-secondary);background:var(--surface)}
 
 /* Empty state */
 .empty-state{
   text-align:center;padding:64px 24px;
-  border:1px dashed var(--border-subtle);border-radius:8px;
+  border:1px dashed var(--border-solid);border-radius:8px;
 }
 .empty-state .empty-icon{
-  width:48px;height:48px;margin:0 auto 14px;
-  border-radius:12px;background:var(--surface2);
-  border:1px solid var(--border);
+  width:44px;height:44px;margin:0 auto 12px;
+  border-radius:10px;background:var(--surface);
+  box-shadow:var(--shadow-border);
   display:flex;align-items:center;justify-content:center;
 }
-.empty-state .empty-icon svg{stroke:var(--text-quaternary);width:22px;height:22px}
-.empty-state p{font-size:14px;color:var(--text-tertiary);font-weight:400}
+.empty-state .empty-icon svg{stroke:var(--text-quaternary);width:20px;height:20px;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.empty-state p{font-size:13px;color:var(--text-tertiary);font-weight:400}
 
 /* Toast */
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
   padding:10px 20px;border-radius:var(--radius);
-  font-size:13px;font-weight:510;z-index:1000;
-  transition:transform .3s var(--ease-out),opacity .3s var(--ease-out);
+  font-size:12px;font-weight:500;z-index:1000;
+  transition:transform .3s var(--ease),opacity .3s var(--ease);
   opacity:0;pointer-events:none;
-  border:1px solid var(--border);
+  box-shadow:var(--shadow-border);background:var(--bg);
 }
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-.toast.error{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.25);color:#f87171}
-.toast.success{background:rgba(39,166,68,.1);border-color:rgba(39,166,68,.25);color:#34d399}
+.toast.error{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+.toast.success{background:#f0fdf4;border-color:#bbf7d0;color:#16a34a}
 
 /* Footer */
 .footer{
-  text-align:center;padding:20px 24px;font-size:12px;font-weight:400;
-  color:var(--text-quaternary);border-top:1px solid var(--border-subtle);
+  text-align:center;padding:20px 24px;font-size:11px;font-weight:400;
+  color:var(--text-quaternary);box-shadow:0px -1px 0px 0px var(--border-solid);
 }
 
-/* Loading shimmer for images */
-.img-loading{background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+/* Image shimmer */
+.img-loading{background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
 @keyframes shimmer{0%{background-position:200% 0}to{background-position:-200% 0}}
 
 @media(max-width:640px){
@@ -270,18 +264,17 @@ body{
       <span class="header-badge">Image Studio</span>
     </a>
     <div class="header-actions">
-      <button class="btn-ghost" onclick="clearHistory()" id="clearBtn" hidden>Clear history</button>
+      <button class="btn-ghost" onclick="clearHistory()" id="clearBtn" hidden>Clear</button>
     </div>
   </div>
 </header>
 
 <main class="main">
 
-  <!-- Config -->
   <details class="config-section" id="configPanel">
     <summary class="config-trigger">
-      <span class="caret">&#9654;</span>
-      <span>API Configuration</span>
+      <svg viewBox="0 0 12 12"><path d="M4.5 1.5v9M7.5 1.5v9M1.5 4.5h9M1.5 7.5h9" stroke="currentColor"/></svg>
+      Configuration
     </summary>
     <div class="config-body">
       <div class="config-row">
@@ -301,10 +294,9 @@ body{
     </div>
   </details>
 
-  <!-- Prompt -->
   <div class="prompt-card">
     <div class="prompt-card-header">
-      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       Prompt
     </div>
     <textarea id="promptInput" placeholder="Describe the image you want to generate&#10;&#10;e.g. A corgi wearing sunglasses on a beach at sunset, watercolor style"></textarea>
@@ -329,12 +321,10 @@ body{
     </div>
   </div>
 
-  <!-- Generate -->
-  <button class="btn-generate" id="generateBtn" onclick="handleGenerate()">
+  <button class="btn-generate" id="generateBtn">
     <span id="btnText">Generate</span>
   </button>
 
-  <!-- History -->
   <section class="history-section">
     <div class="history-header">
       Generated images <span class="count" id="historyCount">0</span>
@@ -342,7 +332,7 @@ body{
     <div id="historyGrid" class="history-grid"></div>
     <div id="emptyState" class="empty-state">
       <div class="empty-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
       </div>
       <p>Enter a prompt and click Generate to create your first image</p>
     </div>
@@ -354,11 +344,9 @@ body{
 <div class="toast" id="toast"></div>
 
 <script>
-// State
 let history = JSON.parse(localStorage.getItem('agnes_img_history') || '[]');
 let isLoading = false;
 
-// Init
 (function init(){
   const savedUrl = localStorage.getItem('agnes_base_url');
   const savedKey = localStorage.getItem('agnes_api_key');
@@ -374,6 +362,7 @@ let isLoading = false;
     updateStatus();
   };
   renderHistory();
+  document.getElementById('generateBtn').onclick = handleGenerate;
 })();
 
 function updateStatus(){
@@ -381,139 +370,65 @@ function updateStatus(){
   const key = document.getElementById('apiKey').value.trim();
   const dot = document.getElementById('statusDot');
   const txt = document.getElementById('statusText');
-  if(url && key){dot.className='dot ok';txt.textContent='Ready to generate'}
-  else if(key){dot.className='dot';txt.textContent='Fill in Base URL'}
-  else if(url){dot.className='dot';txt.textContent='Fill in API Key'}
-  else{dot.className='dot';txt.textContent='Not configured'}
+  dot.className = 'dot' + ((url && key) ? ' ok' : '');
+  txt.textContent = (url && key) ? 'Ready' : (!url && !key) ? 'Not configured' : !url ? 'Fill in Base URL' : 'Fill in API Key';
 }
 
-// Generate
 async function handleGenerate(){
   const baseUrl = document.getElementById('baseUrl').value.trim();
   const apiKey = document.getElementById('apiKey').value.trim();
   const prompt = document.getElementById('promptInput').value.trim();
   const size = document.getElementById('sizeSelect').value;
   const format = document.getElementById('formatSelect').value;
-
   if(!baseUrl) return showToast('Configure Base URL first','error');
   if(!apiKey) return showToast('Configure API Key first','error');
   if(!prompt) return showToast('Enter a prompt','error');
-
   isLoading = true;
   const btn = document.getElementById('generateBtn');
   btn.disabled = true;
   document.getElementById('btnText').innerHTML = '<span class="spinner"></span> Generating...';
-
   try{
     const res = await fetch(baseUrl + '/images/generations',{
       method:'POST',
-      headers:{
-        'Authorization':'Bearer '+apiKey,
-        'Content-Type':'application/json'
-      },
-      body:JSON.stringify({
-        model:'agnes-image-2.0-flash',
-        prompt:prompt,
-        size:size,
-        extra_body:{response_format:format==='b64_json'?'b64_json':'url'}
-      })
+      headers:{'Authorization':'Bearer '+apiKey,'Content-Type':'application/json'},
+      body:JSON.stringify({model:'agnes-image-2.0-flash',prompt,size,extra_body:{response_format:format==='b64_json'?'b64_json':'url'}})
     });
-
-    if(!res.ok){
-      const errData = await res.json().catch(()=>null);
-      throw new Error(errData?.error?.message || 'HTTP '+res.status);
-    }
-
-    const data = await res.json();
-    const result = data.data && data.data[0];
-    if(!result) throw new Error('No image data received');
-
-    const imgUrl = result.b64_json
-      ? 'data:image/png;base64,'+result.b64_json
-      : result.url;
-
-    history.unshift({
-      id: Date.now(),
-      prompt,
-      size,
-      imageUrl: imgUrl,
-      timestamp: new Date().toLocaleString('zh-CN')
-    });
-    if(history.length > 20) history.pop();
-    localStorage.setItem('agnes_img_history', JSON.stringify(history));
+    if(!res.ok){const e=await res.json().catch(()=>null);throw new Error(e?.error?.message||'HTTP '+res.status)}
+    const data=await res.json();
+    const r=data.data&&data.data[0];
+    if(!r) throw new Error('No image data received');
+    const imgUrl = r.b64_json ? 'data:image/png;base64,'+r.b64_json : r.url;
+    history.unshift({id:Date.now(),prompt,size,imageUrl:imgUrl,timestamp:new Date().toLocaleString('zh-CN')});
+    if(history.length>20) history.pop();
+    localStorage.setItem('agnes_img_history',JSON.stringify(history));
     renderHistory();
     showToast('Image generated successfully','success');
-
-  } catch(err){
-    console.error(err);
-    showToast(err.message,'error');
-  } finally {
-    isLoading = false;
-    btn.disabled = false;
-    document.getElementById('btnText').textContent = 'Generate';
-  }
+  }catch(err){console.error(err);showToast(err.message,'error')}
+  finally{isLoading=false;btn.disabled=false;document.getElementById('btnText').textContent='Generate'}
 }
 
-// Render
 function renderHistory(){
-  const grid = document.getElementById('historyGrid');
-  const empty = document.getElementById('emptyState');
-  const count = document.getElementById('historyCount');
-  document.getElementById('clearBtn').hidden = history.length === 0;
-  count.textContent = history.length;
-
-  if(history.length === 0){grid.innerHTML='';empty.style.display='block';return}
+  const grid=document.getElementById('historyGrid');
+  const empty=document.getElementById('emptyState');
+  const count=document.getElementById('historyCount');
+  document.getElementById('clearBtn').hidden=history.length===0;
+  count.textContent=history.length;
+  if(history.length===0){grid.innerHTML='';empty.style.display='block';return}
   empty.style.display='none';
-
-  grid.innerHTML = history.map((item,i)=>`
-    <div class="history-card" style="animation-delay:${i*60}ms">
-      <img src="${escAttr(item.imageUrl)}" alt="${escAttr(item.prompt)}" loading="lazy"
-           class="img-loading" onload="this.classList.remove('img-loading')"
-           onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%273%27 y=%273%27 width=%2718%27 height=%2718%27 rx=%272%27 fill=%27%23191a1b%27/%3E%3Ctext x=%2712%27 y=%2716%27 text-anchor=%27middle%27 font-size=%2712%27 fill=%27%238a8f98%27%3E%3C/text%3E%3C/svg%3E'">
-      <div class="card-info">
-        <div class="card-prompt">${escHtml(item.prompt)}</div>
-        <div class="card-actions">
-          <button class="card-btn" onclick="copyLink('${escAttr(item.imageUrl)}')">Copy</button>
-          <button class="card-btn" onclick="downloadImg('${escAttr(item.imageUrl)}','${item.id}')">Download</button>
-          <button class="card-btn" onclick="deleteItem(${item.id})">Delete</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
+  grid.innerHTML=history.map((item,i)=>`<div class="history-card" style="animation-delay:${i*60}ms"><img src="${escAttr(item.imageUrl)}" alt="${escAttr(item.prompt)}" loading="lazy" class="img-loading" onload="this.classList.remove('img-loading')" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%273%27 y=%273%27 width=%2718%27 height=%2718%27 rx=%272%27 fill=%27%23ebebeb%27/%3E%3C/svg%3E'"><div class="card-info"><div class="card-prompt">${escHtml(item.prompt)}</div><div class="card-actions"><button class="card-btn" onclick="copyLink('${escAttr(item.imageUrl)}')">Copy</button><button class="card-btn" onclick="downloadImg('${escAttr(item.imageUrl)}','${item.id}')">Download</button><button class="card-btn" onclick="deleteItem(${item.id})">Delete</button></div></div></div>`).join('');
 }
 
-// Actions
-function copyLink(url){
-  navigator.clipboard.writeText(url).then(()=>showToast('Copied to clipboard','success'));
-}
-function downloadImg(url, id){
-  const a = document.createElement('a');a.href=url;a.download='agnes_'+id+'.png';
-  a.target='_blank';document.body.appendChild(a);a.click();a.remove();
-}
-function deleteItem(id){
-  history = history.filter(h=>h.id!==id);
-  localStorage.setItem('agnes_img_history',JSON.stringify(history));
-  renderHistory();
-}
-function clearHistory(){
-  if(history.length===0)return;
-  history=[];localStorage.removeItem('agnes_img_history');renderHistory();
-  showToast('History cleared','success');
-}
+function copyLink(url){navigator.clipboard.writeText(url).then(()=>showToast('Copied','success'))}
+function downloadImg(url,id){const a=document.createElement('a');a.href=url;a.download='agnes_'+id+'.png';a.target='_blank';a.click()}
+function deleteItem(id){history=history.filter(h=>h.id!==id);localStorage.setItem('agnes_img_history',JSON.stringify(history));renderHistory()}
+function clearHistory(){history=[];localStorage.removeItem('agnes_img_history');renderHistory();showToast('History cleared','success')}
 
-// Toast
-function showToast(msg, type){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast '+type+' show';
+function showToast(msg,type){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type+' show';
   setTimeout(()=>t.classList.remove('show'),2800);
 }
-
-// Utils
 function escHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function escAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-
-// Keyboard: Ctrl/Cmd + Enter
 document.getElementById('promptInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)) handleGenerate()});
 </script>
 </body>
